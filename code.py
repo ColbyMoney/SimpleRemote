@@ -269,28 +269,28 @@ def launch_item(i, item, keep_lit=False):
     if content_id:
         path += "?contentId=%s&mediaType=%s" % (content_id, item.get("type", "series"))
     set_key(i, color)
-    if item.get("app") == "youtube_tv":
-        if not roku_post(path):
-            fail(i)
-            return
-        blink(i, color, item.get("youtube_tv_boot_delay", 11))
-        try:
-            downs = int(content_id)
-        except (ValueError, TypeError):
-            fail(i)
-            return
-        gap = item.get("nav_delay", 0.5)
-        roku_post("/keypress/Right")
-        blink(i, color, item.get("youtube_tv_guide_load_delay", 4))
-        for _ in range(downs):
-            roku_post("/keypress/Down")
-            time.sleep(gap)
-        roku_post("/keypress/Select")
-        time.sleep(gap)
-    else:
-        if not roku_post(path):
-            fail(i)
-            return
+    # if item.get("app") == "youtube_tv":
+    #     if not roku_post(path):
+    #         fail(i)
+    #         return
+    #     blink(i, color, item.get("youtube_tv_boot_delay", 11))
+    #     try:
+    #         downs = int(content_id)
+    #     except (ValueError, TypeError):
+    #         fail(i)
+    #         return
+    #     gap = item.get("nav_delay", 0.5)
+    #     roku_post("/keypress/Right")
+    #     blink(i, color, item.get("youtube_tv_guide_load_delay", 4))
+    #     for _ in range(downs):
+    #         roku_post("/keypress/Down")
+    #         time.sleep(gap)
+    #     roku_post("/keypress/Select")
+    #     time.sleep(gap)
+    # else:
+    if not roku_post(path):
+        fail(i)
+        return
     apply_idle_colors()
     if keep_lit:
         set_key(i, color)

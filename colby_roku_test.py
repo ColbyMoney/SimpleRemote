@@ -166,35 +166,35 @@ def launch_item(item, config, roku, gen=None):
         return
     content_id = item.get("content_id", "")
     retries = int(config.get("launch_retries", 2))  # extra tries if the Roku does not answer
-    if item.get("app") == "youtube_tv":
-        path = "/launch/%s" % app_id
-        if content_id:
-            path += "?contentId=%s&mediaType=%s" % (content_id, item.get("type", "series"))
-        if not roku.launch(path, retries, gen):
-            print("  launch failed (key would flash red)")
-            return
-        pause(config.get("youtube_tv_boot_delay", 10), roku.dry_run, gen)
-        try:
-            downs = int(content_id)
-        except (ValueError, TypeError):
-            print("  youtube_tv needs content_id to be a number (key would flash red)")
-            return
-        gap = config.get("nav_delay", 0.25)
-        roku.post("/keypress/Right", gen)
-        pause(config.get("youtube_tv_guide_load_delay", 5), roku.dry_run, gen)
-        for _ in range(downs):
-            roku.post("/keypress/Down", gen)
-            pause(gap, roku.dry_run, gen)
-        roku.post("/keypress/Select", gen)
-        pause(gap, roku.dry_run, gen)
-    else:
-        # Normal deep link. Put any needed URL encoding (like %3A) in content_id itself.
-        path = "/launch/%s" % app_id
-        if content_id:
-            path += "?contentId=%s&mediaType=%s" % (content_id, item.get("type", "series"))
-        if not roku.launch(path, retries, gen):
-            print("  launch failed (key would flash red)")
-            return
+    # if item.get("app") == "youtube_tv":
+    #     path = "/launch/%s" % app_id
+    #     if content_id:
+    #         path += "?contentId=%s&mediaType=%s" % (content_id, item.get("type", "series"))
+    #     if not roku.launch(path, retries, gen):
+    #         print("  launch failed (key would flash red)")
+    #         return
+    #     pause(config.get("youtube_tv_boot_delay", 10), roku.dry_run, gen)
+    #     try:
+    #         downs = int(content_id)
+    #     except (ValueError, TypeError):
+    #         print("  youtube_tv needs content_id to be a number (key would flash red)")
+    #         return
+    #     gap = config.get("nav_delay", 0.25)
+    #     roku.post("/keypress/Right", gen)
+    #     pause(config.get("youtube_tv_guide_load_delay", 5), roku.dry_run, gen)
+    #     for _ in range(downs):
+    #         roku.post("/keypress/Down", gen)
+    #         pause(gap, roku.dry_run, gen)
+    #     roku.post("/keypress/Select", gen)
+    #     pause(gap, roku.dry_run, gen)
+    # else:
+    # Normal deep link. Put any needed URL encoding (like %3A) in content_id itself.
+    path = "/launch/%s" % app_id
+    if content_id:
+        path += "?contentId=%s&mediaType=%s" % (content_id, item.get("type", "series"))
+    if not roku.launch(path, retries, gen):
+        print("  launch failed (key would flash red)")
+        return
 
 
 def change_channel(step, config, roku, gen=None):

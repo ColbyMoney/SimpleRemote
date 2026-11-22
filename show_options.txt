@@ -1,7 +1,9 @@
 NOTE: FOR YOUTUBE_TV CONTENT, UPDATE THE CHANNEL NUMBER!
 KANSAS CITY CHIEFS YOUTUBE AND GAMEDAY
-{ "app": "youtube_tv", "content_name": "Kansas City Chiefs", "content_id": "<GAMEDAY CHANNEL NUMBER>", "type": "live" },
-{ "app": "youtube", "content_name": "Kansas City Chiefs", "content_id": "%26list%3DPLZVqG621ZcOs", "type": "series" },
+{ "app": "youtube_tv", "content_name": "Kansas City Chiefs (Gameday CBS)", "content_id": "96GgvzCiAYA", "type": "live" },
+{ "app": "youtube_tv", "content_name": "Kansas City Chiefs (Gameday ABC)", "content_id": "zkK66-0kV94", "type": "live" },
+{ "app": "youtube_tv", "content_name": "Kansas City Chiefs (Gameday NBC)", "content_id": "8fA3xtUwQFw", "type": "live" },
+{ "app": "youtube", "content_name": "Kansas City Chiefs (The Franchise)", "content_id": "%26list%3DPLZVqG621ZcOs", "type": "series" },
 
 EVERYTHING ELSE
 { "app": "youtube_tv", "content_name": "Game Show Network", "content_id": "2", "type": "live" },
