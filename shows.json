@@ -26,7 +26,7 @@
     { "app": "youtube_tv", "content_name": "Fox News", "content_id": "d0I6zx9zBg4", "type": "live" },
     { "app": "youtube_tv", "content_name": "Game Show Network", "content_id": "w7JqmX9Szs0", "type": "live" },
     { "app": "youtube_tv", "content_name": "HGTV (House Shows)", "content_id": "0XB8-a_6ENM", "type": "live" },
-    { "app": "youtube_tv", "content_name": "Kansas City Chiefs (Gameday Fox)", "content_id": "s2C6QPEe5eo", "type": "live" },
+    { "app": "youtube_tv", "content_name": "Kansas City Chiefs (Gameday ABC)", "content_id": "zkK66-0kV94", "type": "live" },
     { "app": "netflix", "content_name": "Inside the Mind of a Cat", "content_id": "81447086", "type": "movie" },
     { "app": "netflix", "content_name": "Remarkably Bright Creatures", "content_id": "81911351", "type": "movie" },
     { "app": "netflix", "content_name": "Seinfeld", "content_id": "70153373", "type": "series" },
